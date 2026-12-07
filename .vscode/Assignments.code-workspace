@@ -1,0 +1,217 @@
+{
+	"extensions":
+	{
+		"recommendations":
+		[
+			"redhat.java",
+			"vscjava.vscode-java-debug",
+			"vscjava.vscode-java-test"
+		]
+	},
+	"folders":
+	[
+		{
+			"path": "../Sources"
+		}
+	],
+	"launch":
+	{
+		"configurations":
+		[
+			{
+				"args":
+				[
+					"${input:PROGRAM}"
+				],
+				"mainClass": "${workspaceFolder}${pathSeparator}Program.java",
+				"name": "Debug Project",
+				"request": "launch",
+				"type": "java"
+			}
+		],
+		"inputs":
+		[
+			{
+				"description": "Specify the sub-program to execute.",
+				"id": "PROGRAM",
+				"type": "promptString"
+			}
+		],
+		"version": "0.2.0"
+	},
+	"settings":
+	{
+		"[json]":
+		{
+			"editor.codeActionsOnSave":
+			{
+				"source.fixAll": "never",
+				"source.organizeImports": "never"
+			},
+			"editor.defaultFormatter": null,
+			"editor.formatOnPaste": false,
+			"editor.formatOnSave": false,
+			"editor.formatOnType": false,
+
+			"files.insertFinalNewline": false,
+			"files.trimFinalNewlines": true,
+			"files.trimTrailingWhitespace": true
+		},
+
+		"coverage-gutters.coverageBaseDir": "../..",
+		"coverage-gutters.showGutterCoverage": false,
+		"coverage-gutters.showLineCoverage": true,
+
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4,
+		"editor.trimAutoWhitespace": true,
+		"editor.useTabStops": true,
+
+		"files.autoSave": "afterDelay",
+		"files.autoSaveDelay": 5000,
+		"files.encoding": "utf8",
+		"files.eol": "\r\n",
+		"files.exclude":
+		{
+			"**/*.log": true,
+			"**/*.xml": true,
+			"**/.*[!.ps1]": true
+		},
+
+		"java.format.settings.url": "../format.xml",
+
+		"terminal.integrated.shellIntegration.enabled": false
+	},
+	"tasks":
+	{
+		"inputs":
+		[
+			{
+				"default": "Test",
+				"description": "Select the project build configuration.",
+				"id": "BUILDCONFIGURATION",
+				"options":
+				[
+					"Standard",
+					"Test"
+				],
+				"type": "pickString"
+			},
+			{
+				"command": "workbench.action.tasks.openWorkspaceFileTasks",
+				"id": "OPENWORKSPACETASKS",
+				"type": "command"
+			}
+		],
+		"tasks":
+		[
+			{
+				"args":
+				[
+					"${workspaceFolder}/../../../PowerShell/Build Automation/Sources/Build Java.ps1",
+					"-ClassPath",
+					"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}",
+					"-OutputPath",
+					"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}/Assignments.jar",
+					"-Project",
+					"Assignments",
+					"-SourcePath",
+					"${workspaceFolder}"
+				],
+				"command": "pwsh",
+				"group":
+				{
+					"isDefault": true,
+					"kind": "build"
+				},
+				"label": "Build Project",
+				"presentation":
+				{
+					"echo": false,
+					"showReuseMessage": false
+				},
+				"type": "shell"
+			},
+			{
+				"command": "",
+				"group": "none",
+				"label": "Clear Problems",
+				"presentation":
+				{
+					"clear": true,
+					"echo": false,
+					"reveal": "silent",
+					"showReuseMessage": false
+				},
+				"problemMatcher":
+				{
+					"owner": "java",
+					"pattern":
+					{
+						"file": 0,
+						"line": 0,
+						"message": 0,
+						"regexp": "",
+						"severity": 0
+					}
+				},
+				"type": "shell"
+			},
+			{
+
+				"command": "${input:OPENWORKSPACETASKS}",
+				"group": "none",
+				"label": "Configure Workspace Tasks",
+				"problemMatcher": [],
+				"type": "shell"
+			},
+			{
+				"args":
+				[
+					"${workspaceFolder}/../../../PowerShell/Build Automation/Sources/Erase.ps1",
+					"-Description",
+					"${input:BUILDCONFIGURATION} Binaries",
+					"-Path",
+					"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}",
+					"-PathType",
+					"Directory",
+					"-Project",
+					"Assignments"
+				],
+				"command": "pwsh",
+				"group": "build",
+				"label": "Erase Binaries",
+				"presentation":
+				{
+					"echo": false,
+					"showReuseMessage": false
+				},
+				"type": "shell"
+			},
+			{
+				"args":
+				[
+					"${workspaceFolder}/../../../PowerShell/Build Automation/Sources/Erase.ps1",
+					"-Description",
+					"Build Log",
+					"-Path",
+					"${workspaceFolder}/../Build.log",
+					"-PathType",
+					"None",
+					"-Project",
+					"Assignments"
+				],
+				"command": "pwsh",
+				"group": "build",
+				"label": "Erase Build Log",
+				"presentation":
+				{
+					"echo": false,
+					"showReuseMessage": false
+				},
+				"type": "shell"
+			}
+		],
+		"version": "2.0.0"
+	}
+}

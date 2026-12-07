@@ -1,0 +1,7 @@
+Built-By: Anirban Sarkar
+Created-By: 11 (Microsoft)
+Implementation-Title: Assignments
+Implementation-Vendor: Anirban Sarkar
+Implementation-Version: 1.0.0.0
+Main-Class: Program
+Manifest-Version: 1.0
