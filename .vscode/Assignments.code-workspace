@@ -106,18 +106,6 @@
 		"tasks":
 		[
 			{
-				"args":
-				[
-					"${workspaceFolder}/../../../PowerShell/Build Automation/Sources/Build Java.ps1",
-					"-ClassPath",
-					"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}",
-					"-OutputPath",
-					"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}/Assignments.jar",
-					"-Project",
-					"Assignments",
-					"-SourcePath",
-					"${workspaceFolder}"
-				],
 				"command": "pwsh",
 				"group":
 				{
@@ -125,12 +113,63 @@
 					"kind": "build"
 				},
 				"label": "Build Project",
+				"linux":
+				{
+					"args":
+					[
+						"${workspaceFolder}/../../../PowerShell/Build Automation/Sources/Build Java.ps1",
+						"-ClassPath",
+						"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}/Classes",
+						"-ManifestPath",
+						"${workspaceFolder}/../Resources/MANIFEST.Linux.MF",
+						"-OutputPath",
+						"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}/Assignments.jar",
+						"-Project",
+						"Assignments",
+						"-SourcePath",
+						"${workspaceFolder}"
+					]
+				},
+				"osx":
+				{
+					"args":
+					[
+						"${workspaceFolder}/../../../PowerShell/Build Automation/Sources/Build Java.ps1",
+						"-ClassPath",
+						"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}/Classes",
+						"-ManifestPath",
+						"${workspaceFolder}/../Resources/MANIFEST.MacOS.MF",
+						"-OutputPath",
+						"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}/Assignments.jar",
+						"-Project",
+						"Assignments",
+						"-SourcePath",
+						"${workspaceFolder}"
+					]
+				},
 				"presentation":
 				{
 					"echo": false,
 					"showReuseMessage": false
 				},
-				"type": "shell"
+				"type": "shell",
+				"windows":
+				{
+					"args":
+					[
+						"${workspaceFolder}/../../../PowerShell/Build Automation/Sources/Build Java.ps1",
+						"-ClassPath",
+						"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}/Classes",
+						"-ManifestPath",
+						"${workspaceFolder}/../Resources/MANIFEST.Windows.MF",
+						"-OutputPath",
+						"${workspaceFolder}/../Binaries/${input:BUILDCONFIGURATION}/Assignments.jar",
+						"-Project",
+						"Assignments",
+						"-SourcePath",
+						"${workspaceFolder}"
+					]
+				}
 			},
 			{
 				"command": "",
